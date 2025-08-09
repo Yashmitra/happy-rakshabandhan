@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>रक्षाबंधन की शुभकामनाएँ</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi:wght@400;700&family=Poppins:wght@700&display=swap');
+        
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            font-family: 'Tiro Devanagari Hindi', serif;
+            background: #4d0000; /* गहरा मरून बैकग्राउंड */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        #fireworks-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+
+        .container {
+            position: relative;
+            z-index: 10;
+            max-width: 400px;
+            width: 90%;
+            padding: 20px;
+            box-sizing: border-box;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        #sender-greeting {
+            display: none;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.8em;
+            color: #ffeb3b; /* सुनहरा पीला */
+            text-shadow: 0 0 8px rgba(255, 235, 59, 0.7), 0 0 15px rgba(0,0,0,0.5);
+            margin-bottom: 20px;
+            animation: fadeInDown 1.5s ease-out;
+        }
+        
+        .video-wrapper {
+            position: relative;
+            width: 100%;
+            border-radius: 15px;
+            border: 3px solid #ffd700;
+            box-shadow: 0 0 20px #ffd700, 0 0 35px #ffc107, inset 0 0 10px #ffc107;
+            margin-bottom: 25px;
+            overflow: hidden; 
+        }
+        
+        video {
+            width: 100%;
+            display: block;
+            border-radius: 12px;
+        }
+
+        .main-heading {
+            font-size: 2.8em;
+            font-weight: 700;
+            color: #fdd835; /* चमकीला पीला */
+            text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.7);
+            margin-bottom: 10px;
+        }
+        
+        .sub-heading {
+            font-size: 1.3em;
+            color: #fff;
+            margin-bottom: 20px;
+        }
+
+        .input-label {
+            color: #fff;
+            font-size: 1.2em;
+            font-weight: bold;
+            margin-top: 15px;
+        }
+
+        #name-input {
+            width: calc(100% - 30px);
+            padding: 12px 15px;
+            font-size: 1.2em;
+            font-family: 'Tiro Devanagari Hindi', serif;
+            text-align: center;
+            border: 2px solid #fdd835;
+            border-radius: 10px;
+            margin-top: 10px;
+            background-color: #ffffff;
+            color: #333;
+        }
+        
+        #name-input:focus {
+            outline: none;
+            box-shadow: 0 0 10px #fdd835;
+        }
+
+        #share-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            background: linear-gradient(145deg, #25D366, #128C7E);
+            color: white;
+            border: none;
+            padding: 14px 25px;
+            border-radius: 50px;
+            font-size: 1.4em;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 25px;
+            width: 100%;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            font-family: 'Poppins', sans-serif;
+        }
+        #share-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 20px rgba(37, 211, 102, 0.5);
+        }
+
+        /* Animations */
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* === MOBILE ADJUSTMENTS for fitting screen === */
+        @media (max-width: 480px) {
+            .container {
+                padding: 10px;
+            }
+            .video-wrapper {
+                margin-bottom: 15px; /* Reduced space */
+            }
+            .main-heading {
+                font-size: 2.3em; /* Reduced font size */
+                margin-bottom: 8px;
+            }
+            .sub-heading {
+                font-size: 1.1em; /* Reduced font size */
+                margin-bottom: 15px;
+            }
+            .input-label {
+                font-size: 1.1em;
+                margin-top: 10px;
+            }
+            #name-input {
+                padding: 10px;
+                font-size: 1.1em;
+                margin-top: 8px;
+            }
+            #share-button {
+                font-size: 1.2em; /* Key change for single line */
+                padding: 12px 20px;
+                margin-top: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="fireworks-canvas"></canvas>
+
+    <div class="container">
+        
+        <div id="sender-greeting"></div>
+
+        <div class="video-wrapper" id="video-container">
+            <video id="greeting-video" src="rakshabandhan.mp4" autoplay loop muted playsinline></video>
+        </div>
+
+        <h1 class="main-heading">रक्षाबंधन का त्यौहार</h1>
+        <p class="sub-heading">आपको और आपके परिवार को रक्षाबंधन की शुभकामनाएँ!</p>
+
+        <label for="name-input" class="input-label">आपका शुभ नाम:</label>
+        <input type="text" id="name-input" placeholder="यहाँ अपना नाम लिखें">
+        
+        <button id="share-button">
+            <svg xmlns="http://www.w3.org/2000/svg" height="24" width="24" viewBox="0 0 448 512" fill="white"><path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.8 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.5-7c-18.9-29.4-29.6-63.3-29.6-98.5 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5c.1 101.8-82.7 184.5-184.5 184.5zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/></svg>
+            WhatsApp पर शेयर
+        </button>
+
+    </div>
+
+    <script>
+        // --- Firecracker Effect Script (No changes here) ---
+        const canvas = document.getElementById('fireworks-canvas');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        let particles = [];
+        const fireworks = [];
+
+        function Firework(sx, sy, tx, ty) {
+            this.x = sx; this.y = sy; this.sx = sx; this.sy = sy; this.tx = tx; this.ty = ty;
+            this.distanceToTarget = Math.sqrt(Math.pow(tx - sx, 2) + Math.pow(ty - sy, 2));
+            this.distanceTraveled = 0;
+            this.coordinates = []; this.coordinateCount = 3;
+            while (this.coordinateCount--) { this.coordinates.push([this.x, this.y]); }
+            this.angle = Math.atan2(ty - sy, tx - sx);
+            this.speed = 2; this.acceleration = 1.05; this.brightness = Math.random() * 50 + 50;
+            this.targetRadius = 1;
+        }
+        Firework.prototype.update = function (index) {
+            this.coordinates.pop(); this.coordinates.unshift([this.x, this.y]);
+            if (this.targetRadius < 8) { this.targetRadius += 0.3; } else { this.targetRadius = 1; }
+            this.speed *= this.acceleration;
+            const vx = Math.cos(this.angle) * this.speed;
+            const vy = Math.sin(this.angle) * this.speed;
+            this.distanceTraveled = Math.sqrt(Math.pow(this.x - this.sx, 2) + Math.pow(this.y - this.sy, 2));
+            if (this.distanceTraveled >= this.distanceToTarget) {
+                createParticles(this.tx, this.ty); fireworks.splice(index, 1);
+            } else { this.x += vx; this.y += vy; }
+        };
+        Firework.prototype.draw = function () {
+            ctx.beginPath(); ctx.moveTo(this.coordinates[this.coordinates.length - 1][0], this.coordinates[this.coordinates.length - 1][1]);
+            ctx.lineTo(this.x, this.y);
+            ctx.strokeStyle = 'hsl(' + (Date.now() % 360) + ', 100%, ' + this.brightness + '%)';
+            ctx.stroke();
+        };
+        function Particle(x, y) {
+            this.x = x; this.y = y; this.coordinates = []; this.coordinateCount = 5;
+            while (this.coordinateCount--) { this.coordinates.push([this.x, this.y]); }
+            this.angle = Math.random() * Math.PI * 2; this.speed = Math.random() * 10 + 1;
+            this.friction = 0.95; this.gravity = 1; this.hue = Math.random() * 360;
+            this.brightness = Math.random() * 50 + 50; this.alpha = 1; this.decay = Math.random() * 0.03 + 0.015;
+        }
+        Particle.prototype.update = function (index) {
+            this.coordinates.pop(); this.coordinates.unshift([this.x, this.y]);
+            this.speed *= this.friction; this.x += Math.cos(this.angle) * this.speed;
+            this.y += Math.sin(this.angle) * this.speed + this.gravity;
+            this.alpha -= this.decay;
+            if (this.alpha <= this.decay) { particles.splice(index, 1); }
+        };
+        Particle.prototype.draw = function () {
+            ctx.beginPath(); ctx.moveTo(this.coordinates[this.coordinates.length - 1][0], this.coordinates[this.coordinates.length - 1][1]);
+            ctx.lineTo(this.x, this.y);
+            ctx.strokeStyle = 'hsla(' + this.hue + ', 100%, ' + this.brightness + '%, ' + this.alpha + ')';
+            ctx.stroke();
+        };
+        function createParticles(x, y) { let particleCount = 30; while (particleCount--) { particles.push(new Particle(x, y)); } }
+        function loop() {
+            requestAnimationFrame(loop);
+            ctx.globalCompositeOperation = 'destination-out';
+            ctx.fillStyle = 'rgba(0, 0, 0, 0.5)'; ctx.fillRect(0, 0, canvas.width, canvas.height);
+            ctx.globalCompositeOperation = 'lighter';
+            let i = fireworks.length; while (i--) { fireworks[i].draw(); fireworks[i].update(i); }
+            let j = particles.length; while (j--) { particles[j].draw(); particles[j].update(j); }
+            if (Math.random() < 0.05) { fireworks.push(new Firework(canvas.width / 2, canvas.height, Math.random() * canvas.width, Math.random() * canvas.height / 2)); }
+        }
+        window.addEventListener('resize', () => { canvas.width = window.innerWidth; canvas.height = window.innerHeight; });
+
+        // --- Main Page Logic ---
+        document.addEventListener('DOMContentLoaded', function() {
+            const video = document.getElementById('greeting-video');
+            const senderGreeting = document.getElementById('sender-greeting');
+            const nameInput = document.getElementById('name-input');
+            const shareButton = document.getElementById('share-button');
+            
+            const urlParams = new URLSearchParams(window.location.search);
+            const fromName = urlParams.get('from');
+            if (fromName) {
+                const senderName = decodeURIComponent(fromName.replace(/\+/g, ' '));
+                senderGreeting.textContent = `${senderName} की तरफ से शुभकामनाएँ`;
+                senderGreeting.style.display = 'block';
+            }
+
+            function enableSound() {
+                video.muted = false;
+                video.play().catch(e => console.log("Play with sound failed:", e));
+            }
+            document.body.addEventListener('click', enableSound, { once: true });
+            
+            loop();
+
+            shareButton.addEventListener('click', function() {
+                const userName = nameInput.value.trim();
+                if (!userName) {
+                    alert('शेयर करने के लिए कृपया अपना नाम लिखें।');
+                    return;
+                }
+                const baseUrl = window.location.origin + window.location.pathname;
+                const shareableLink = `${baseUrl}?from=${encodeURIComponent(userName)}`;
+                const shareText = `✨ ${userName} ने आपको रक्षाबंधन की शुभकामनाएँ भेजी हैं! ✨\n\nइस लिंक पर क्लिक करें:`;
+
+                if (navigator.share) {
+                    navigator.share({
+                        title: 'रक्षाबंधन की शुभकामनाएँ!',
+                        text: shareText,
+                        url: shareableLink
+                    }).catch(err => console.log("Share failed:", err));
+                } else {
+                    navigator.clipboard.writeText(shareableLink).then(() => {
+                        alert('लिंक कॉपी हो गया है! अब आप इसे शेयर कर सकते हैं।');
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
